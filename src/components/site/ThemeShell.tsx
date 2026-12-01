@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Navbar from './Navbar';
+import WhatsAppFloat from './WhatsAppFloat';
 import type { SocialLink } from '@/types';
 
 /**
@@ -35,6 +36,8 @@ export default function ThemeShell({
         socials={socials}
       />
       {children}
+      {/* Floating WhatsApp contact action (bottom-right, Paradise-spa style) */}
+      <WhatsAppFloat />
     </div>
   );
 }

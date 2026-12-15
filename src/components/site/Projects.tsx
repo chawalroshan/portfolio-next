@@ -5,9 +5,8 @@ import { ArrowUpRight } from 'lucide-react';
  * Projects — Server Component. Data comes from the DB (published projects,
  * ordered). Each card links to the /projects/[slug] detail route.
  *
- * Motion policy: no hover lifts anywhere. The featured (first) project is
- * distinguished by LAYOUT — full-width, horizontal on desktop — not by
- * animation. The arrow nudge on hover is the only motion, and it exists
+ * Layout: uniform two-column grid — every card is the same size, no featured
+ * treatment. The arrow nudge on hover is the only motion, and it exists
  * to invite the click.
  */
 type ProjectCard = {
@@ -21,10 +20,7 @@ type ProjectCard = {
 
 export function CardBody({ project }: { project: ProjectCard }) {
   return (
-    <div
-      className="project-featured-body"
-      style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1.5rem' }}
-    >
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
         <h3 style={{ fontSize: '1.0625rem', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>{project.title}</h3>
         <ArrowUpRight
@@ -52,9 +48,8 @@ export function CardBody({ project }: { project: ProjectCard }) {
 }
 
 export default function Projects({ projects }: { projects: ProjectCard[] }) {
-  // Home shows at most 3 (1 featured + 2). Overflow lives on /projects.
-  const visible = projects.slice(0, 3);
-  const [featured, ...rest] = visible;
+  // Home shows at most 4 (2 rows of 2). Overflow lives on /projects.
+  const visible = projects.slice(0, 4);
 
   return (
     <section id="projects" style={{ maxWidth: '72rem', margin: '0 auto', padding: '5rem 1.5rem' }}>
@@ -67,23 +62,7 @@ export default function Projects({ projects }: { projects: ProjectCard[] }) {
         <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.9375rem' }}>Projects coming soon.</p>
       ) : (
         <div className="projects-grid">
-          {featured && (
-            <Link
-              key={featured.id}
-              href={`/projects/${featured.slug}`}
-              className="project-card project-featured"
-              style={{ display: 'flex', flexDirection: 'column', borderRadius: '1.125rem', background: 'var(--card-bg)', border: '1px solid var(--border)', overflow: 'hidden', textDecoration: 'none' }}
-            >
-              {featured.imageUrl && (
-                <div className="project-featured-media" style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--bg-tertiary)' }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={featured.imageUrl} alt={featured.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                </div>
-              )}
-              <CardBody project={featured} />
-            </Link>
-          )}
-          {rest.map((project) => (
+          {visible.map((project) => (
             <Link
               key={project.id}
               href={`/projects/${project.slug}`}
@@ -101,7 +80,7 @@ export default function Projects({ projects }: { projects: ProjectCard[] }) {
           ))}
         </div>
       )}
-      {projects.length > 3 && (
+      {projects.length > 4 && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
           <Link
             href="/projects"

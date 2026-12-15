@@ -155,17 +155,10 @@ a:hover .skill-ext { opacity: 1 !important; }
 .project-card:hover .project-arrow { transform: translateX(3px); opacity: 1; }
 
 /* Projects grid: single column on mobile, two columns from tablet up.
-   The featured card spans both columns (see .project-featured). */
+   Every card is the same size. */
 .projects-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
 @media (min-width: 760px) {
   .projects-grid { grid-template-columns: 1fr 1fr; }
-}
-.project-featured { grid-column: 1 / -1; }
-@media (min-width: 760px) {
-  .project-featured { flex-direction: row !important; }
-  .project-featured .project-featured-media { width: 42%; flex-shrink: 0; aspect-ratio: auto; min-height: 240px; }
-  .project-featured .project-featured-media img { height: 100% !important; position: absolute; inset: 0; }
-  .project-featured .project-featured-body { justify-content: center; flex: 1; }
 }
 
 /* Hero CTA hovers — lift + glow. These buttons are the click invitation,
